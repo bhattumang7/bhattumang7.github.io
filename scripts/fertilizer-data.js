@@ -508,56 +508,64 @@
       pct: { N_total: 12, N_NO3: 5, N_NH4: 7, P2O5: 11, K2O: 18, Mg: 1.6, S: 7.97, Zn: 0.02, B: 0.015 },
       solubility_gL: 200  // Granular compound NPK, soil/blended application - not a fully water-soluble grade
     },
-    // ICL India range. Only values printed on ICL India's product list or ICL fact sheets are
-    // entered: no N_NO3/N_NH4/N_Urea unless a sheet states the form, and unquantified trace
-    // elements are omitted. SO3 labels are converted to S (x 0.4005).
+    // ICL India range. Values come from ICL India's product list or ICL fact sheets, except where
+    // an entry's own comment says otherwise (nitrogen forms taken from the FCO or assumed to be
+    // urea). Unquantified trace elements are omitted. SO3 labels are converted to S (x 0.4005).
     {
       id: "icl_fertiflow_20_20_20",
       name: "ICL Fertiflow 20-20-20",
       aliases: ["Fertiflow 20-20-20", "20-20-20"],
-      pct: { N_total: 20, P2O5: 20, K2O: 20 }
+      // N forms from the FCO 1985 spec for NPK 20:20:20 (NO3 max 4.9, NH4 min 3.0, urea max 12.1)
+      pct: { N_total: 20, N_NO3: 4.9, N_NH4: 3, N_Urea: 12.1, P2O5: 20, K2O: 20 }
     },
     {
       id: "icl_fertiflow_banana_1",
       name: "ICL Fertiflow Banana I 5-25-34 + 3MgO + 3S",
       aliases: ["Fertiflow Banana I 5-25-34 + 3MgO + 3S", "5-25-34"],
-      pct: { N_total: 5, P2O5: 25, K2O: 34, MgO: 3, S: 3 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 5, N_Urea: 5, P2O5: 25, K2O: 34, MgO: 3, S: 3 }
     },
     {
       id: "icl_fertiflow_banana_2",
       name: "ICL Fertiflow Banana II 10-14-34 + 4CaO",
       aliases: ["Fertiflow Banana II 10-14-34 + 4CaO", "10-14-34"],
-      pct: { N_total: 10, P2O5: 14, K2O: 34, CaO: 4 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 10, N_Urea: 10, P2O5: 14, K2O: 34, CaO: 4 }
     },
     {
       id: "icl_fertiflow_bloom",
       name: "ICL Fertiflow Bloom 8-24-24 + 4MgO + 6S",
       aliases: ["Fertiflow Bloom 8-24-24 + 4MgO + 6S", "8-24-24"],
-      pct: { N_total: 8, P2O5: 24, K2O: 24, MgO: 4, S: 6 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 8, N_Urea: 8, P2O5: 24, K2O: 24, MgO: 4, S: 6 }
     },
     {
       id: "icl_fertiflow_grow",
       name: "ICL Fertiflow Grow 12-36-6 + 3MgO + 4S",
       aliases: ["Fertiflow Grow 12-36-6 + 3MgO + 4S", "12-36-6"],
-      pct: { N_total: 12, P2O5: 36, K2O: 6, MgO: 3, S: 4 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 12, N_Urea: 12, P2O5: 36, K2O: 6, MgO: 3, S: 4 }
     },
     {
       id: "icl_fertiflow_potassium_plus",
       name: "ICL Fertiflow Potassium+ 8-0-47 + 7S",
       aliases: ["Fertiflow Potassium+ 8-0-47 + 7S", "8-0-47"],
-      pct: { N_total: 8, K2O: 47, S: 7 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 8, N_Urea: 8, K2O: 47, S: 7 }
     },
     {
       id: "icl_fertiflow_tomato_1",
       name: "ICL Fertiflow Tomato I 16-11-32",
       aliases: ["Fertiflow Tomato I 16-11-32", "16-11-32"],
-      pct: { N_total: 16, P2O5: 11, K2O: 32 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 16, N_Urea: 16, P2O5: 11, K2O: 32 }
     },
     {
       id: "icl_fertiflow_tomato_2",
       name: "ICL Fertiflow Tomato II 13-5-37 + 3CaO",
       aliases: ["Fertiflow Tomato II 13-5-37 + 3CaO", "13-5-37"],
-      pct: { N_total: 13, P2O5: 5, K2O: 37, CaO: 3 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 13, N_Urea: 13, P2O5: 5, K2O: 37, CaO: 3 }
     },
     {
       id: "icl_nutrivant_booster_8_16_39",
@@ -575,7 +583,8 @@
       id: "icl_nutrivant_starter_11_36_24",
       name: "ICL Nutrivant Starter 11-36-24",
       aliases: ["Nutrivant Starter 11-36-24", "11-36-24"],
-      pct: { N_total: 11, P2O5: 36, K2O: 24 }
+      // N form not confirmed: assumed to be all urea
+      pct: { N_total: 11, N_Urea: 11, P2O5: 36, K2O: 24 }
     },
     {
       id: "icl_hi_peak_0_44_44",
@@ -606,7 +615,7 @@
       id: "icl_techleaf_31_11_11",
       name: "ICL Techleaf 31-11-11",
       aliases: ["Techleaf 31-11-11", "31-11-11"],
-      pct: { N_total: 31, P2O5: 11, K2O: 11 }
+      pct: { N_total: 31, N_NO3: 1, N_Urea: 30, P2O5: 11, K2O: 11, B: 0.03, Cu: 0.07, Fe: 0.16, Mn: 0.08, Mo: 0.0012, Zn: 0.07 }
     },
     {
       id: "icl_fertidrone_0_43_35",
