@@ -509,8 +509,8 @@
       solubility_gL: 200  // Granular compound NPK, soil/blended application - not a fully water-soluble grade
     },
     // ICL India range. Values come from ICL India's product list or ICL fact sheets, except where
-    // an entry's own comment says otherwise (nitrogen forms taken from the FCO or assumed to be
-    // urea). Unquantified trace elements are omitted. SO3 labels are converted to S (x 0.4005).
+    // an entry's own comment says otherwise (nitrogen forms from the FCO, from the site owner,
+    // or assumed to be urea). Unquantified trace elements are omitted. SO3 labels are converted to S (x 0.4005).
     {
       id: "icl_fertiflow_20_20_20",
       name: "ICL Fertiflow 20-20-20",
@@ -522,8 +522,8 @@
       id: "icl_fertiflow_banana_1",
       name: "ICL Fertiflow Banana I 5-25-34 + 3MgO + 3S",
       aliases: ["Fertiflow Banana I 5-25-34 + 3MgO + 3S", "5-25-34"],
-      // N form not confirmed: assumed to be all urea
-      pct: { N_total: 5, N_Urea: 5, P2O5: 25, K2O: 34, MgO: 3, S: 3 }
+      // N form (all nitrate) supplied by the site owner
+      pct: { N_total: 5, N_NO3: 5, P2O5: 25, K2O: 34, MgO: 3, S: 3 }
     },
     {
       id: "icl_fertiflow_banana_2",
@@ -536,8 +536,8 @@
       id: "icl_fertiflow_bloom",
       name: "ICL Fertiflow Bloom 8-24-24 + 4MgO + 6S",
       aliases: ["Fertiflow Bloom 8-24-24 + 4MgO + 6S", "8-24-24"],
-      // N form not confirmed: assumed to be all urea
-      pct: { N_total: 8, N_Urea: 8, P2O5: 24, K2O: 24, MgO: 4, S: 6 }
+      // N form (all nitrate) supplied by the site owner
+      pct: { N_total: 8, N_NO3: 8, P2O5: 24, K2O: 24, MgO: 4, S: 6 }
     },
     {
       id: "icl_fertiflow_grow",
@@ -550,8 +550,8 @@
       id: "icl_fertiflow_potassium_plus",
       name: "ICL Fertiflow Potassium+ 8-0-47 + 7S",
       aliases: ["Fertiflow Potassium+ 8-0-47 + 7S", "8-0-47"],
-      // N form not confirmed: assumed to be all urea
-      pct: { N_total: 8, N_Urea: 8, K2O: 47, S: 7 }
+      // N form (all nitrate) supplied by the site owner
+      pct: { N_total: 8, N_NO3: 8, K2O: 47, S: 7 }
     },
     {
       id: "icl_fertiflow_tomato_1",
@@ -583,7 +583,7 @@
       id: "icl_nutrivant_starter_11_36_24",
       name: "ICL Nutrivant Starter 11-36-24",
       aliases: ["Nutrivant Starter 11-36-24", "11-36-24"],
-      // N form not confirmed: assumed to be all urea
+      // N form (all urea) supplied by the site owner
       pct: { N_total: 11, N_Urea: 11, P2O5: 36, K2O: 24 }
     },
     {
@@ -622,6 +622,13 @@
       name: "ICL FertiDrone 0-43-35",
       aliases: ["FertiDrone 0-43-35", "0-43-35"],
       pct: { P2O5: 43, K2O: 35 }
+    },
+    {
+      id: "icl_fertiflow_7_50_7_2zn",
+      name: "ICL Fertiflow 7-50-7 + 2Zn",
+      aliases: ["Fertiflow 7-50-7+2Zn", "7-50-7"],
+      // Grade as in the product name, N form supplied by the site owner. ICL's sheet headline reads 5-45-5.
+      pct: { N_total: 7, N_NO3: 7, P2O5: 50, K2O: 7, Zn: 2 }
     }
   ];
 
@@ -1196,7 +1203,8 @@
     'icl_fertiflow_tomato_1', 'icl_fertiflow_tomato_2', 'icl_nutrivant_booster_8_16_39',
     'icl_nutrivant_peakvant_0_49_32', 'icl_nutrivant_starter_11_36_24', 'icl_hi_peak_0_44_44',
     'icl_magphos_0_55_18', 'icl_polysulphate_standard', 'icl_polysulphate_premium',
-    'icl_techleaf_31_11_11', 'icl_fertidrone_0_43_35'
+    'icl_techleaf_31_11_11', 'icl_fertidrone_0_43_35',
+    'icl_fertiflow_7_50_7_2zn'
   ];
 
 })();
