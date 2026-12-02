@@ -507,6 +507,112 @@
       ],
       pct: { N_total: 12, N_NO3: 5, N_NH4: 7, P2O5: 11, K2O: 18, Mg: 1.6, S: 7.97, Zn: 0.02, B: 0.015 },
       solubility_gL: 200  // Granular compound NPK, soil/blended application - not a fully water-soluble grade
+    },
+    // ICL India range. Only values printed on ICL India's product list or ICL fact sheets are
+    // entered: no N_NO3/N_NH4/N_Urea unless a sheet states the form, and unquantified trace
+    // elements are omitted. SO3 labels are converted to S (x 0.4005).
+    {
+      id: "icl_fertiflow_20_20_20",
+      name: "ICL Fertiflow 20-20-20",
+      aliases: ["Fertiflow 20-20-20", "20-20-20"],
+      pct: { N_total: 20, P2O5: 20, K2O: 20 }
+    },
+    {
+      id: "icl_fertiflow_banana_1",
+      name: "ICL Fertiflow Banana I 5-25-34 + 3MgO + 3S",
+      aliases: ["Fertiflow Banana I 5-25-34 + 3MgO + 3S", "5-25-34"],
+      pct: { N_total: 5, P2O5: 25, K2O: 34, MgO: 3, S: 3 }
+    },
+    {
+      id: "icl_fertiflow_banana_2",
+      name: "ICL Fertiflow Banana II 10-14-34 + 4CaO",
+      aliases: ["Fertiflow Banana II 10-14-34 + 4CaO", "10-14-34"],
+      pct: { N_total: 10, P2O5: 14, K2O: 34, CaO: 4 }
+    },
+    {
+      id: "icl_fertiflow_bloom",
+      name: "ICL Fertiflow Bloom 8-24-24 + 4MgO + 6S",
+      aliases: ["Fertiflow Bloom 8-24-24 + 4MgO + 6S", "8-24-24"],
+      pct: { N_total: 8, P2O5: 24, K2O: 24, MgO: 4, S: 6 }
+    },
+    {
+      id: "icl_fertiflow_grow",
+      name: "ICL Fertiflow Grow 12-36-6 + 3MgO + 4S",
+      aliases: ["Fertiflow Grow 12-36-6 + 3MgO + 4S", "12-36-6"],
+      pct: { N_total: 12, P2O5: 36, K2O: 6, MgO: 3, S: 4 }
+    },
+    {
+      id: "icl_fertiflow_potassium_plus",
+      name: "ICL Fertiflow Potassium+ 8-0-47 + 7S",
+      aliases: ["Fertiflow Potassium+ 8-0-47 + 7S", "8-0-47"],
+      pct: { N_total: 8, K2O: 47, S: 7 }
+    },
+    {
+      id: "icl_fertiflow_tomato_1",
+      name: "ICL Fertiflow Tomato I 16-11-32",
+      aliases: ["Fertiflow Tomato I 16-11-32", "16-11-32"],
+      pct: { N_total: 16, P2O5: 11, K2O: 32 }
+    },
+    {
+      id: "icl_fertiflow_tomato_2",
+      name: "ICL Fertiflow Tomato II 13-5-37 + 3CaO",
+      aliases: ["Fertiflow Tomato II 13-5-37 + 3CaO", "13-5-37"],
+      pct: { N_total: 13, P2O5: 5, K2O: 37, CaO: 3 }
+    },
+    {
+      id: "icl_nutrivant_booster_8_16_39",
+      name: "ICL Nutrivant Booster 8-16-39 + TE",
+      aliases: ["Nutrivant Booster 8-16-39 + TE", "8-16-39"],
+      pct: { N_total: 8, N_NO3: 8, P2O5: 16, K2O: 39, Fe: 0.08, Mn: 0.04, Zn: 0.02, Cu: 0.005, Mo: 0.005 }
+    },
+    {
+      id: "icl_nutrivant_peakvant_0_49_32",
+      name: "ICL Nutrivant PeakVant 0-49-32",
+      aliases: ["Nutrivant PeakVant 0-49-32", "0-49-32"],
+      pct: { P2O5: 49, K2O: 32 }
+    },
+    {
+      id: "icl_nutrivant_starter_11_36_24",
+      name: "ICL Nutrivant Starter 11-36-24",
+      aliases: ["Nutrivant Starter 11-36-24", "11-36-24"],
+      pct: { N_total: 11, P2O5: 36, K2O: 24 }
+    },
+    {
+      id: "icl_hi_peak_0_44_44",
+      name: "ICL PeaK Hi Peak 0-44-44",
+      aliases: ["PeaK Hi Peak 0-44-44", "0-44-44"],
+      pct: { P2O5: 44, K2O: 44 },
+      solubility_gL: 680
+    },
+    {
+      id: "icl_magphos_0_55_18",
+      name: "ICL PeaK MagPhos 0-55-18 + 7MgO",
+      aliases: ["PeaK MagPhos 0-55-18 + 7MgO", "0-55-18"],
+      pct: { P2O5: 55, K2O: 18, MgO: 7 }
+    },
+    {
+      id: "icl_polysulphate_standard",
+      name: "ICL Polysulphate Standard 0-0-13 + 16.5CaO + 5.6MgO + 46.5SO3",
+      aliases: ["Polysulphate Standard 0-0-13 + 16.5CaO + 5.6MgO + 46.5SO3", "Polyhalite"],
+      pct: { K2O: 13, CaO: 16.5, MgO: 5.6, S: 18.62 }
+    },
+    {
+      id: "icl_polysulphate_premium",
+      name: "ICL Polysulphate Premium 0-0-12.5 + 15CaO + 5MgO + 17.5SO3",
+      aliases: ["Polysulphate Premium 0-0-12.5 + 15CaO + 5MgO + 17.5SO3", "Polysulphate Premium"],
+      pct: { K2O: 12.5, CaO: 15, MgO: 5, S: 7.01 }
+    },
+    {
+      id: "icl_techleaf_31_11_11",
+      name: "ICL Techleaf 31-11-11",
+      aliases: ["Techleaf 31-11-11", "31-11-11"],
+      pct: { N_total: 31, P2O5: 11, K2O: 11 }
+    },
+    {
+      id: "icl_fertidrone_0_43_35",
+      name: "ICL FertiDrone 0-43-35",
+      aliases: ["FertiDrone 0-43-35", "0-43-35"],
+      pct: { P2O5: 43, K2O: 35 }
     }
   ];
 
@@ -1075,7 +1181,13 @@
     'zinc_sulfate_mono', 'borax', 'copper_sulfate', 'sodium_molybdate', 'ammonium_molybdate',
     'potassium_silicate_liquid_typical', 'rexolin_cxk', 'utkarsh_double_combi', 'haifa_17_10_27',
     'wsf_13_40_13', 'wsf_12_6_22_12cao', 'disodium_octaborate_tetrahydrate_20b',
-    'icl_pekacid_pk_acid', 'npk_19_19_19', 'nutrivant_fruit_12_5_27', 'yaramila_complex_12_11_18'
+    'icl_pekacid_pk_acid', 'npk_19_19_19', 'nutrivant_fruit_12_5_27', 'yaramila_complex_12_11_18',
+    'icl_fertiflow_20_20_20', 'icl_fertiflow_banana_1', 'icl_fertiflow_banana_2',
+    'icl_fertiflow_bloom', 'icl_fertiflow_grow', 'icl_fertiflow_potassium_plus',
+    'icl_fertiflow_tomato_1', 'icl_fertiflow_tomato_2', 'icl_nutrivant_booster_8_16_39',
+    'icl_nutrivant_peakvant_0_49_32', 'icl_nutrivant_starter_11_36_24', 'icl_hi_peak_0_44_44',
+    'icl_magphos_0_55_18', 'icl_polysulphate_standard', 'icl_polysulphate_premium',
+    'icl_techleaf_31_11_11', 'icl_fertidrone_0_43_35'
   ];
 
 })();

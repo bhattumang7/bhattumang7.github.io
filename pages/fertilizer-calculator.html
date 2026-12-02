@@ -4701,15 +4701,18 @@ function calculateTankNutrients(fertilizers, volume) {
     const fert = FERTILIZERS.find(f => f.id === fertId);
     if (!fert) return;
 
+    const hasNForms = Boolean(fert.pct.N_NO3 || fert.pct.N_NH4 || fert.pct.N_Urea);
+
     Object.keys(nutrients).forEach(nutrient => {
-      if (fert.pct[nutrient]) {
-        nutrients[nutrient] += (grams * fert.pct[nutrient] / 100) / volume * 1000;
+      if (!fert.pct[nutrient] || (nutrient === 'N_total' && hasNForms)) return;
+      const ppm = (grams * fert.pct[nutrient] / 100) / volume * 1000;
+      nutrients[nutrient] += ppm;
+      // Forms add up into total N; fertilizers with no declared forms add N_total directly
+      if (nutrient === 'N_NO3' || nutrient === 'N_NH4' || nutrient === 'N_Urea') {
+        nutrients.N_total += ppm;
       }
     });
   });
-
-  // Calculate total N
-  nutrients.N_total = nutrients.N_NO3 + nutrients.N_NH4 + (nutrients.N_Urea || 0);
 
   // Calculate elemental from oxide if not directly available
   if (nutrients.P2O5 > 0 && nutrients.P === 0) {
@@ -4895,14 +4898,16 @@ function fertIdToCode(id) {
   const idx = order.indexOf(id);
   if (idx === -1) return null;
   if (idx < 62) return BASE62[idx];
-  return '10'; // index 62
+  return BASE62[Math.floor(idx / 62)] + BASE62[idx % 62]; // two chars from index 62 up
 }
 
 function fertCodeToId(code) {
   const order = globalThis.FERTILIZER_URL_ORDER;
   if (!order) return null;
-  const idx = code === '10' ? 62 : BASE62.indexOf(code);
-  if (idx === -1 || idx >= order.length) return null;
+  const digits = Array.from(code, ch => BASE62.indexOf(ch));
+  if (!digits.length || digits.includes(-1)) return null;
+  const idx = digits.reduce((acc, digit) => acc * 62 + digit, 0);
+  if (idx >= order.length) return null;
   return order[idx];
 }
 
